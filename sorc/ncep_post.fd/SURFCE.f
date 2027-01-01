@@ -867,6 +867,7 @@
             fld_info(cfld)%ntrange=0
            endif
            fld_info(cfld)%tinvstat=IFHR-ID(18)
+           if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
           ! fld_info(cfld)%ntrange=IFHR-ID(18)
           ! fld_info(cfld)%tinvstat=1
 !$omp parallel do private(i,j,ii,jj)
@@ -1240,6 +1241,7 @@
                fld_info(cfld)%ntrange=0
               endif
               fld_info(cfld)%tinvstat=IFHR-ID(18)
+              if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
               do j=1,jend-jsta+1
                 jj = jsta+j-1
@@ -1279,6 +1281,7 @@
                fld_info(cfld)%ntrange=0
               endif
               fld_info(cfld)%tinvstat=IFHR-ID(18)
+              if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
               do j=1,jend-jsta+1
                 jj = jsta+j-1
@@ -1318,6 +1321,7 @@
                fld_info(cfld)%ntrange=0
               endif
               fld_info(cfld)%tinvstat=IFHR-ID(18)
+              if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
               datapd(1:iend-ista+1,1:jend-jsta+1,cfld) = avgETRANS(ista:iend,jsta:jend)
           endif
       ENDIF
@@ -1350,6 +1354,7 @@
                fld_info(cfld)%ntrange=0
               endif
               fld_info(cfld)%tinvstat=IFHR-ID(18)
+              if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
               datapd(1:iend-ista+1,1:jend-jsta+1,cfld) = avgESNOW(ista:iend,jsta:jend)
           endif
       ENDIF
@@ -1430,6 +1435,7 @@
            fld_info(cfld)%ifld=IAVBLFLD(IGET(999))
            fld_info(cfld)%ntrange=1
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
               do j=1,jend-jsta+1
                 jj = jsta+j-1
@@ -1472,6 +1478,7 @@
            fld_info(cfld)%ifld=IAVBLFLD(IGET(1000))
            fld_info(cfld)%ntrange=1
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
           do j=1,jend-jsta+1
             jj = jsta+j-1
@@ -1514,6 +1521,7 @@
            fld_info(cfld)%ifld=IAVBLFLD(IGET(1001))
            fld_info(cfld)%ntrange=1
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
           do j=1,jend-jsta+1
             jj = jsta+j-1
@@ -1568,6 +1576,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -1941,6 +1950,7 @@
                fld_info(cfld)%ntrange=1
              endif
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
              if(IFHR==0) fld_info(cfld)%tinvstat=0
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
@@ -1988,6 +1998,7 @@
                fld_info(cfld)%ntrange=1
              endif
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
              if(IFHR==0) fld_info(cfld)%tinvstat=0
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
@@ -2039,6 +2050,7 @@
             endif
 !            fld_info(cfld)%tinvstat=ITMAXMIN
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             if(IFHR==0) fld_info(cfld)%tinvstat=0
 !            print*,'id(18),tinvstat,IFHR,ITMAXMIN in rhmax= ',ID(18),fld_info(cfld)%tinvstat, &
 !                IFHR, ITMAXMIN
@@ -2092,6 +2104,7 @@
             endif
 !            fld_info(cfld)%tinvstat=ITMAXMIN
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             if(IFHR==0) fld_info(cfld)%tinvstat=0
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
@@ -2134,6 +2147,7 @@
                 fld_info(cfld)%ntrange=1
               endif
               fld_info(cfld)%tinvstat=IFHR-ID(18)
+              if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
               do j=1,jend-jsta+1
                 jj = jsta+j-1
@@ -2174,6 +2188,7 @@
                 fld_info(cfld)%ntrange=1
               endif
               fld_info(cfld)%tinvstat=IFHR-ID(18)
+              if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
               do j=1,jend-jsta+1
                 jj = jsta+j-1
@@ -2256,6 +2271,7 @@
               fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
           endif
         ENDIF
@@ -2297,6 +2313,7 @@
               fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
           endif
         ENDIF
@@ -3140,6 +3157,7 @@
               fld_info(cfld)%ntrange=1
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
@@ -3195,6 +3213,7 @@
               fld_info(cfld)%ntrange=1
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
@@ -3274,6 +3293,7 @@
             fld_info(cfld)%ifld=IAVBLFLD(IGET(087))
             fld_info(cfld)%ntrange=1
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !            print*,'id(18),tinvstat in apcp= ',ID(18),fld_info(cfld)%tinvstat
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
@@ -3424,6 +3444,7 @@
             fld_info(cfld)%ifld=IAVBLFLD(IGET(033))
             fld_info(cfld)%ntrange=1
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
               jj = jsta+j-1
@@ -3492,6 +3513,7 @@
             fld_info(cfld)%ifld=IAVBLFLD(IGET(418))
             fld_info(cfld)%ntrange=1
             fld_info(cfld)%tinvstat=IFHR
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN
 !$omp parallel do private(i,j,ii,jj)
               do j=1,jend-jsta+1
                 jj = jsta+j-1
@@ -3565,6 +3587,7 @@
             fld_info(cfld)%ifld=IAVBLFLD(IGET(034))
             fld_info(cfld)%ntrange=1
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
               jj = jsta+j-1
@@ -3635,6 +3658,7 @@
             fld_info(cfld)%ifld=IAVBLFLD(IGET(419))
             fld_info(cfld)%ntrange=1
             fld_info(cfld)%tinvstat=IFHR
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN
 !$omp parallel do private(i,j,ii,jj)
               do j=1,jend-jsta+1
                 jj = jsta+j-1
@@ -3687,6 +3711,7 @@
             fld_info(cfld)%ifld=IAVBLFLD(IGET(256))
             fld_info(cfld)%ntrange=1
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
               jj = jsta+j-1
@@ -3733,6 +3758,7 @@
            fld_info(cfld)%ifld=IAVBLFLD(IGET(035))
            fld_info(cfld)%ntrange=1
           fld_info(cfld)%tinvstat=IFHR
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN
 !$omp parallel do private(i,j,ii,jj)
           do j=1,jend-jsta+1
             jj = jsta+j-1
@@ -3940,6 +3966,7 @@
              fld_info(cfld)%ifld=IAVBLFLD(IGET(121))
              fld_info(cfld)%ntrange=1
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
                jj = jsta+j-1
@@ -3986,6 +4013,7 @@
              fld_info(cfld)%ifld=IAVBLFLD(IGET(405))
              fld_info(cfld)%ntrange=1
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
                jj = jsta+j-1
@@ -4040,6 +4068,7 @@
              fld_info(cfld)%ifld=IAVBLFLD(IGET(122))
              fld_info(cfld)%ntrange=1
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
                jj = jsta+j-1
@@ -4094,6 +4123,7 @@
              fld_info(cfld)%ifld=IAVBLFLD(IGET(123))
              fld_info(cfld)%ntrange=1
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
                jj = jsta+j-1
@@ -4142,6 +4172,7 @@
              fld_info(cfld)%ifld=IAVBLFLD(IGET(343))
              fld_info(cfld)%ntrange=1
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
                jj = jsta+j-1
@@ -4570,6 +4601,7 @@
               fld_info(cfld)%ifld=IAVBLFLD(IGET(1003))
               fld_info(cfld)%ntrange=1
               fld_info(cfld)%tinvstat=IFHR-ID(18)
+              if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !              if(ITPREC>0) then
 !                fld_info(cfld)%ntrange=(IFHR-ID(18))/ITPREC
 !              else
@@ -4630,6 +4662,7 @@
               fld_info(cfld)%ifld=IAVBLFLD(IGET(1005))
               fld_info(cfld)%ntrange=1
               fld_info(cfld)%tinvstat=IFHR-ID(18)
+              if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
               do j=1,jend-jsta+1
                 jj = jsta+j-1
@@ -5408,6 +5441,7 @@
               fld_info(cfld)%ntrange=1
              endif
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
@@ -5455,6 +5489,7 @@
               fld_info(cfld)%ntrange=1
              endif
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
@@ -5509,6 +5544,7 @@
               fld_info(cfld)%ntrange=1
              endif
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
@@ -5558,6 +5594,7 @@
               fld_info(cfld)%ntrange=1
              endif
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
 !$omp parallel do private(i,j,ii,jj)
              do j=1,jend-jsta+1
@@ -5920,6 +5957,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
           END IF 
@@ -5974,6 +6012,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -6024,6 +6063,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -6074,6 +6114,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -6127,6 +6168,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -6177,6 +6219,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -6227,6 +6270,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -6269,6 +6313,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
 
            endif
@@ -6312,6 +6357,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -6516,6 +6562,7 @@
               fld_info(cfld)%ntrange=1
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -6554,6 +6601,7 @@
               fld_info(cfld)%ntrange=1
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
            endif
          ENDIF
@@ -7030,6 +7078,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
               jj = jsta+j-1
@@ -7075,6 +7124,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
               jj = jsta+j-1

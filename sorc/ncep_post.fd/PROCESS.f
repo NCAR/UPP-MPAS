@@ -48,7 +48,7 @@
 !
       use mpi, only: mpi_wtime
       use upp_ifi_mod, only: run_ifi
-      use CTLBLK_mod, only: cfld, etafld2_tim, eta2p_tim, mdl2sigma_tim, surfce2_tim,&
+      use CTLBLK_mod, only: cfld, fld_info, etafld2_tim, eta2p_tim, mdl2sigma_tim, surfce2_tim,&
                             mdl2agl_tim, mdl2thandpv_tim, calrad_wcloud_tim,&
                             cldrad_tim, miscln_tim, fixed_tim, ntlfld, me, run_ifi_tim
 !- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -70,6 +70,7 @@
 !     START SUBROUTINE PROCESS.
 !
       cfld=0
+      fld_info(:)%tinvstat_min=-1
       if(me==0) write(*,*) "PROCESS starts"
 !
 !     COMPUTE/POST FIELDS ON MDL SURFACES.

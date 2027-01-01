@@ -942,6 +942,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
             do j=1,jend-jsta+1
               jj = jsta+j-1
@@ -993,6 +994,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
           do j=1,jend-jsta+1
             jj = jsta+j-1
@@ -1316,6 +1318,7 @@
             fld_info(cfld)%ntrange=0
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
           do j=1,jend-jsta+1
             jj = jsta+j-1
@@ -1394,6 +1397,7 @@
             fld_info(cfld)%ntrange=0
           endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
           do j=1,jend-jsta+1
             jj = jsta+j-1
@@ -1473,6 +1477,7 @@
             fld_info(cfld)%ntrange=0
           endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
           do j=1,jend-jsta+1
             jj = jsta+j-1
@@ -1605,6 +1610,7 @@
              fld_info(cfld)%ntrange=0
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
           do j=1,jend-jsta+1
             jj = jsta+j-1
@@ -1664,6 +1670,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
           endif
          ENDIF
@@ -1716,6 +1723,7 @@
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
           endif
          ENDIF
@@ -2671,6 +2679,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
        endif
@@ -2714,6 +2723,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
       endif
@@ -2757,6 +2767,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
          
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
        endif
@@ -3084,6 +3095,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
      
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
        endif
@@ -3123,6 +3135,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
        endif
@@ -3162,6 +3175,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
        endif
@@ -3202,6 +3216,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)       
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
        endif
@@ -3241,6 +3256,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
        endif
@@ -3280,6 +3296,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
        endif
        ENDIF
@@ -3344,6 +3361,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
@@ -3384,6 +3402,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
               fld_info(cfld)%ntrange=1
           endif
           fld_info(cfld)%tinvstat=IFHR-ID(18)
+          if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
@@ -3441,6 +3460,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
          ENDIF
@@ -3495,6 +3515,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
          ENDIF
@@ -3549,6 +3570,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
          ENDIF
@@ -3601,6 +3623,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
          ENDIF
@@ -3653,6 +3676,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
          ENDIF
@@ -3705,6 +3729,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
          ENDIF
@@ -3757,6 +3782,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
          ENDIF
@@ -3809,6 +3835,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
          ENDIF
@@ -4039,6 +4066,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
            fld_info(cfld)%ntrange=0
         endif
         fld_info(cfld)%tinvstat=IFHR-ID(18)
+        if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
         datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
        endif
       ENDIF
@@ -4158,6 +4186,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4196,6 +4225,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4248,6 +4278,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4286,6 +4317,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4324,6 +4356,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4362,6 +4395,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4400,6 +4434,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4440,6 +4475,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4479,6 +4515,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4518,6 +4555,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
@@ -4557,6 +4595,7 @@ snow_check:   IF (QQS(I,J,L)>=QCLDmin) THEN
                fld_info(cfld)%ntrange=0
             endif
             fld_info(cfld)%tinvstat=IFHR-ID(18)
+            if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
             datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
          endif
       ENDIF
