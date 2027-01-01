@@ -2240,6 +2240,7 @@ refl_adj:           IF(REF_10CM(I,J,L)<=DBZmin) THEN
                    fld_info(cfld)%ntrange=1
                  endif
                  fld_info(cfld)%tinvstat=IFHR-ID(18)
+                 if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
                  do j=1,jend-jsta+1
                    jj = jsta+j-1
@@ -2297,6 +2298,7 @@ refl_adj:           IF(REF_10CM(I,J,L)<=DBZmin) THEN
                    fld_info(cfld)%ntrange=1
                  endif
                  fld_info(cfld)%tinvstat=IFHR-ID(18)
+                 if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
 !$omp parallel do private(i,j,ii,jj)
                  do j=1,jend-jsta+1
                    jj = jsta+j-1

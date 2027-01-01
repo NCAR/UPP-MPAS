@@ -2904,6 +2904,9 @@ endif  ! 1==2
 
       TPREC=float(NPREC)/TSPH
       IF(NPREC==0)TPREC=float(ifhr)  !in case buket does not get emptied
+      ! Sub-hourly output: whole hours would truncate the accumulation period (e.g. 1 h at 1:10),
+      ! making SURFCE treat a run-total as a bucket emptied on the hour. Round up instead.
+      IF(NPREC==0 .and. ifmin>0)TPREC=float(ifhr+1)
       if (me==0) print*,'NPREC,TPREC = ',NPREC,TPREC
 
       if (me==0) print*,'TSRFC TRDLW TRDSW= ',TSRFC, TRDLW, TRDSW

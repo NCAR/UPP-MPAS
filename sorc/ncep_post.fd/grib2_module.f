@@ -213,7 +213,7 @@
     integer i,j,k,n,nm,nprm,nlvl,fldlvl1,fldlvl2,cstart,cgrblen,ierr
     integer nf,nfpe,nmod
     integer fh, clength,lunout
-    integer idisc,icatg,iparm,itblinfo,ntrange,leng_time_range_stat
+    integer idisc,icatg,iparm,itblinfo,ntrange,leng_time_range_stat,leng_time_range_min
     integer,allocatable :: nfld_pe(:),snfld_pe(:),enfld_pe(:)
     integer(4),allocatable :: isdsp(:),iscnt(:),ircnt(:),irdsp(:)
     integer status(MPI_STATUS_SIZE)
@@ -333,7 +333,7 @@
             endif
             call gengrb2msg(idisc,icatg, iparm,nprm,nlvl,fldlvl1,fldlvl2,     &
                 fld_info(i)%ntrange,fld_info(i)%tinvstat,datafld(:,i),       &
-                cgrib,clength,level_unit_conversion)
+                cgrib,clength,level_unit_conversion,fld_info(i)%tinvstat_min)
 !            print *,'finished gengrb2msg field=',i,'ntlfld=',ntlfld,'clength=',clength
             call wryte(lunout, clength, cgrib)
            else
@@ -402,6 +402,7 @@
         fldlvl2=fld_info(i+snfld_pe(me+1)-1)%lvl2
         ntrange=fld_info(i+snfld_pe(me+1)-1)%ntrange
         leng_time_range_stat=fld_info(i+snfld_pe(me+1)-1)%tinvstat
+        leng_time_range_min=fld_info(i+snfld_pe(me+1)-1)%tinvstat_min
         if(trim(pset%param(nprm)%table_info)=='NCEP') then
           itblinfo=1
         else
@@ -432,7 +433,7 @@
          endif
          call gengrb2msg(idisc,icatg, iparm,nprm,nlvl,fldlvl1,fldlvl2,ntrange,  &
                        leng_time_range_stat,datafld(:,i),cgrib(cstart),clength, &
-                       level_unit_conversion)
+                       level_unit_conversion,leng_time_range_min)
          cstart=cstart+clength
 !
        else
@@ -491,7 +492,7 @@
 !----------------------------------------------------------------------------------------
 !> @brief Generates grib2 message
   subroutine gengrb2msg(idisc,icatg, iparm,nprm,nlvl,fldlvl1,fldlvl2,ntrange,tinvstat,  &
-     datafld1,cgrib,lengrib,level_unit_conversion)
+     datafld1,cgrib,lengrib,level_unit_conversion,tinvstat_min)
 !
 !----------------------------------------------------------------------------------------
 !
@@ -508,6 +509,7 @@
 !
     integer,intent(in) :: idisc,icatg, iparm,nprm,fldlvl1,fldlvl2,ntrange
     integer,intent(inout) :: nlvl,tinvstat
+    integer,intent(in)    :: tinvstat_min   !< exact stat-range length in minutes (sub-hourly), -1 if not set
     real,dimension(:),intent(in) :: datafld1
     character(1),intent(inout) :: cgrib(max_bytes)
     integer, intent(inout) :: lengrib
@@ -557,7 +559,8 @@
     real(4) coordlist(1)
     logical ldfgrd
 !
-    integer ierr,ifhrorig,ihr_start
+    integer ierr,ifhrorig,ihr_start,tinvstat_orig
+    character(len=20) :: stat_time_unit
     integer gefs1,gefs2,gefs3,gefs_status
     integer refs1,refs2,refs3,refs_status
     integer sfs1,sfs2,sfs3,sfs_status
@@ -854,6 +857,8 @@
 !         print *,'scaled_val_fixed_sfc1 now ',scaled_val_fixed_sfc1
        endif
 
+       tinvstat_orig = tinvstat
+       stat_time_unit = pset%time_range_unit
        ihr_start = ifhr-tinvstat 
        if((modelname=='RAPR'.and.vtimeunits=='FMIN').or.(modelname=='FV3R'.and.pset%time_range_unit=="minute")) then
          ifhrorig = ifhr
@@ -867,7 +872,21 @@
             pset%time_range_unit="minute"
             ifhrorig = ifhr
             ifhr = ifhr*60 + ifmin
-            ihr_start = max(0,ifhr-tinvstat*60)
+            ! Start and length of the statistical range must both be in minutes.
+            ! tinvstat is in hours unless the producer gave the exact length in minutes.
+            if(tinvstat_min >= 0) then
+              ihr_start = max(0,ifhr-tinvstat_min)
+            else if(ifhrorig == 0) then
+              ihr_start = 0            ! first hour: range starts at the beginning of the run
+            else
+              ihr_start = max(0,ifhr-tinvstat*60)
+            end if
+            tinvstat = ifhr-ihr_start
+            ! Report whole-hour lengths in hours (hourly max at 1:10 = 10 min + 1 hour), as on the hour
+            if(tinvstat > 0 .and. mod(tinvstat,60) == 0) then
+              stat_time_unit = "hour"
+              tinvstat = tinvstat/60
+            end if
          end if
        end if
 !        print *,'bf g2sec4_temp0,ipdstmpl=',trim(pset%param(nprm)%pdstmpl),'fixed_sfc_type=',   &
@@ -922,7 +941,7 @@
               idat(3),idat(1),idat(2),idat(4),idat(5),         &
               sec_intvl,ntrange,stat_miss_val,                 &
               pset%param(nprm)%stats_proc,type_of_time_inc,    &
-              pset%time_range_unit, tinvstat,                  &
+              stat_time_unit, tinvstat,                  &
               stat_unit_time_key_succ,time_inc_betwn_succ_fld, &
               ipdstmpl(1:ipdstmpllen))
 !       print *,'aft g2sec4_temp8,ipdstmpl8=',ipdstmpl(1:ipdstmp4_8len)
@@ -949,7 +968,7 @@
               idat(3),idat(1),idat(2),idat(4),idat(5),         &
               sec_intvl,ntrange,stat_miss_val,                 &
               pset%param(nprm)%stats_proc,type_of_time_inc,    &
-              pset%time_range_unit, tinvstat,                  &
+              stat_time_unit, tinvstat,                  &
               stat_unit_time_key_succ,time_inc_betwn_succ_fld, &
               ipdstmpl(1:ipdstmpllen))
 !       print *,'aft g2sec4_temp9,ipdstmpl9=',ipdstmpl(1:ipdstmp4_9len)
@@ -959,7 +978,7 @@
          ipdstmpllen=ipdstmp4_11len
          call g2sec4_temp11(icatg,iparm,pset%gen_proc_type,    &
               pset%gen_proc,hrs_obs_cutoff,min_obs_cutoff,     &
-              pset%time_range_unit,ifhr-tinvstat,              &
+              pset%time_range_unit,ihr_start,                  &
               pset%param(nprm)%fixed_sfc1_type,                &
               scale_fct_fixed_sfc1,                            &
               scaled_val_fixed_sfc1,                           &
@@ -970,7 +989,7 @@
               idat(3),idat(1),idat(2),idat(4),idat(5),         &
               sec_intvl,ntrange,stat_miss_val,                 &
               pset%param(nprm)%stats_proc,type_of_time_inc,    &
-              pset%time_range_unit, tinvstat,                  &
+              stat_time_unit, tinvstat,                  &
               stat_unit_time_key_succ,time_inc_betwn_succ_fld, &
               ipdstmpl(1:ipdstmpllen))
 !       print *,'aft g2sec4_temp11,ipdstmpl11=',ipdstmpl(1:ipdstmp4_11len)
@@ -980,7 +999,7 @@
          ipdstmpllen=ipdstmp4_12len
          call g2sec4_temp12(icatg,iparm,pset%gen_proc_type,    &
               pset%gen_proc,hrs_obs_cutoff,min_obs_cutoff,     &
-              pset%time_range_unit,ifhr-tinvstat,              &
+              pset%time_range_unit,ihr_start,                  &
               pset%param(nprm)%fixed_sfc1_type,                &
               scale_fct_fixed_sfc1,                            &
               scaled_val_fixed_sfc1,                           &
@@ -991,7 +1010,7 @@
               idat(3),idat(1),idat(2),idat(4),idat(5),         &
               sec_intvl,ntrange,stat_miss_val,                 &
               pset%param(nprm)%stats_proc,type_of_time_inc,    &
-              pset%time_range_unit, tinvstat,                  &
+              stat_time_unit, tinvstat,                  &
               stat_unit_time_key_succ,time_inc_betwn_succ_fld, &
               ipdstmpl(1:ipdstmpllen))
 !       print *,'aft g2sec4_temp12,ipdstmpl12=',ipdstmpl(1:ipdstmp4_12len)
@@ -1040,7 +1059,7 @@
               idat(3),idat(1),idat(2),idat(4),idat(5),         &
               sec_intvl,ntrange,stat_miss_val,                 &
               pset%param(nprm)%stats_proc,type_of_time_inc,    &
-              pset%time_range_unit, tinvstat,                  &
+              stat_time_unit, tinvstat,                  &
               stat_unit_time_key_succ,time_inc_betwn_succ_fld, &
               ipdstmpl(1:ipdstmpllen))
 !       print *,'aft g2sec4_temp46,name=',trim(pset%param(nprm)%shortname),&
@@ -1111,6 +1130,7 @@
       if(ifmin>0.)then
        ifhr = ifhrorig
       end if
+      tinvstat = tinvstat_orig
 
 
 !

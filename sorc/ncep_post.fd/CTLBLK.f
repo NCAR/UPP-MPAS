@@ -38,6 +38,7 @@
     integer lvl2        !< _____?
     integer ntrange     !< _____?
     integer tinvstat    !< _____?
+    integer :: tinvstat_min = -1 !< Length of statistical time range in minutes for sub-hourly output (-1: not set, use tinvstat in hours)
   end type
 !
   integer, parameter :: komax=70          !< At-rest earth pressure coefficient maximum.

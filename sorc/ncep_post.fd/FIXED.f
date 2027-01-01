@@ -241,6 +241,7 @@
                fld_info(cfld)%ntrange=0
              endif
              fld_info(cfld)%tinvstat=IFHR-ID(18)
+             if(IFMIN>=1) fld_info(cfld)%tinvstat_min=IFHR*60+IFMIN-ID(18)
              datapd(1:iend-ista+1,1:jend-jsta+1,cfld)=GRID1(ista:iend,jsta:jend)
             endif
       ENDIF
