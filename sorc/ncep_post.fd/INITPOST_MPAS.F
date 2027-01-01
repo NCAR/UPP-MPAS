@@ -50,6 +50,9 @@
 !>                           | calculation of aerosol layer heights.
 !> 2026-11-09 | Jaymes Kenyon| Update the initial assignment of ZINT, now obtained from geopotential, rather 
 !>                           | than from geopotential height. 
+!> 2027-01-01 | James Pinto   | Diagnose cloud fraction from total condensate when CLDFRA_BL/CLDFRA
+!>                           | are absent (e.g., MPASSIT output), and flag absent LWP/IWP as
+!>                           | missing, rather than using the zeros returned by getVariable
 !>             
 !> @author Jaymes Kenyon (GSL) @date 2024-08-14
 
@@ -151,6 +154,9 @@
 
       integer jdn, numr, ic, jc, ierr
       real sun_zenith,sun_azimuth, ptop_low, ptop_mid, ptop_high
+! Cloud fraction diagnosed from condensate when not in the input file
+      real, parameter :: qcld_min = 1.0e-6   ! kg/kg, qc+qi+qs+qr+qg threshold
+      real qcond
 
 !***********************************************************************
 !     START INIT HERE.
@@ -1026,6 +1032,10 @@
 ! WRF EM outputs 3D cloud cover now
       IF(MODELNAME == 'RAPR')THEN
          VarName='CLDFRA_BL'
+      ELSE
+         VarName='CLDFRA'
+      END IF
+      IF(var_in_file(VarName))THEN
          call getVariable(fileName,DateStr,DataHandle,VarName,DUM3D,        & 
             IM+1,1,JM+1,LM+1,IM,JS,JE,LM)
          do l=1,lm
@@ -1036,13 +1046,30 @@
           end do
          end do 
       ELSE
-         VarName='CLDFRA'
-         call getVariable(fileName,DateStr,DataHandle,VarName,DUM3D,        & 
-            IM+1,1,JM+1,LM+1,IM,JS,JE,LM)
+! No cloud fraction in the input (e.g., MPASSIT output). getVariable would
+! return zeros, and CRTM removes all hydrometeors from layers with zero
+! cloud fraction, so brightness temperatures would be clear-sky everywhere.
+! Instead treat grid-resolved condensate as overcast: CFR=1 where cloud
+! water + cloud ice + snow + rain + graupel exceeds qcld_min, 0 elsewhere.
+! Rain and graupel are included so CRTM keeps layers holding only
+! precipitation (important for microwave channels).
+         if (me==0) write(*,*) trim(VarName),' not found: diagnosing ',  &
+            'cloud fraction from QCLOUD+QICE+QSNOW+QRAIN+QGRAUP >',     &
+            qcld_min,' kg/kg'
          do l=1,lm
           do j = jsta_2l, jend_2u
            do i = 1, im
-               CFR ( i, j, l ) = dum3d ( i, j, l )
+               qcond = 0.
+               if(qqw(i,j,l)<spval) qcond = qcond + max(0.,qqw(i,j,l))
+               if(qqi(i,j,l)<spval) qcond = qcond + max(0.,qqi(i,j,l))
+               if(qqs(i,j,l)<spval) qcond = qcond + max(0.,qqs(i,j,l))
+               if(qqr(i,j,l)<spval) qcond = qcond + max(0.,qqr(i,j,l))
+               if(qqg(i,j,l)<spval) qcond = qcond + max(0.,qqg(i,j,l))
+               if(qcond > qcld_min) then
+                  CFR ( i, j, l ) = 1.
+               else
+                  CFR ( i, j, l ) = 0.
+               endif
            end do
           end do
          end do 
@@ -2325,7 +2352,8 @@ endif  ! 1==2
        end do
 
       VarName='LWP'
-!  Liquid water path
+!  Liquid water path; left as SPVAL if absent so CLDRAD integrates the condensate instead
+      IF(var_in_file(VarName))THEN
       call getVariable(fileName,DateStr,DataHandle,VarName,DUMMY,     &
        IM,1,JM,1,IM,JS,JE,1)
        do j = jsta_2l, jend_2u
@@ -2333,9 +2361,17 @@ endif  ! 1==2
             LWP ( i, j ) = dummy ( i, j )
         end do
        end do
+      ELSE
+       do j = jsta_2l, jend_2u
+        do i = 1, im
+            LWP ( i, j ) = spval
+        end do
+       end do
+      END IF
 
       VarName='IWP'
-!  Ice water path
+!  Ice water path; left as SPVAL if absent so CLDRAD integrates the condensate instead
+      IF(var_in_file(VarName))THEN
       call getVariable(fileName,DateStr,DataHandle,VarName,DUMMY,     &
        IM,1,JM,1,IM,JS,JE,1)
        do j = jsta_2l, jend_2u
@@ -2343,6 +2379,13 @@ endif  ! 1==2
             IWP ( i, j ) = dummy ( i, j )
         end do
        end do
+      ELSE
+       do j = jsta_2l, jend_2u
+        do i = 1, im
+            IWP ( i, j ) = spval
+        end do
+       end do
+      END IF
 
 ! time_averaged SWDOWN
       VarName='SWRADMEAN'
@@ -2925,4 +2968,21 @@ endif  ! 1==2
 !
 
       RETURN
+
+      CONTAINS
+
+!> Returns .true. if variable vname is present in the open input file.
+      logical function var_in_file(vname)
+      character(len=*), intent(in) :: vname
+      integer :: ndim_v, wrftype_v, ierr_v
+      integer, dimension(4) :: start_v, end_v
+      character(len=3)   :: ordering_v
+      character(len=132) :: stagger_v
+      start_v = 1
+      end_v = 1
+      call ext_ncd_get_var_info(DataHandle,trim(vname),ndim_v,          &
+           ordering_v,stagger_v,start_v,end_v,wrftype_v,ierr_v)
+      var_in_file = (ierr_v == 0)
+      end function var_in_file
+
       END

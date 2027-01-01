@@ -662,9 +662,16 @@
        GRID1 = spval
        GRID2 = spval
        IF (MODELNAME == 'RAPR') THEN
+! Use the model-diagnosed LWP (g/m2) where available; where it is missing
+! (e.g., MPAS via MPASSIT) integrate cloud water instead
+          CALL CALPW(GRID2(ista:iend,jsta:jend),2)
           DO J=JSTA,JEND
             DO I=ISTA,IEND         
-              IF(LWP(I,J) < SPVAL) GRID1(I,J) = LWP(I,J)/1000.0 ! use WRF-diagnosed value
+              IF(LWP(I,J) < SPVAL) THEN
+                GRID1(I,J) = LWP(I,J)/1000.0 ! use WRF-diagnosed value
+              ELSE
+                GRID1(I,J) = GRID2(I,J)
+              ENDIF
             ENDDO
           ENDDO
        ELSE
@@ -721,9 +728,16 @@
       IF (IGET(201) > 0) THEN
        GRID1 = spval
        IF (MODELNAME == 'RAPR') THEN
+! Use the model-diagnosed IWP (g/m2) where available; where it is missing
+! (e.g., MPAS via MPASSIT) integrate cloud ice instead
+          CALL CALPW(GRID2(ista:iend,jsta:jend),3)
           DO J=JSTA,JEND
             DO I=ISTA,IEND    
-              IF(IWP(I,J) < SPVAL) GRID1(I,J) = IWP(I,J)/1000.0 ! use WRF-diagnosed value
+              IF(IWP(I,J) < SPVAL) THEN
+                GRID1(I,J) = IWP(I,J)/1000.0 ! use WRF-diagnosed value
+              ELSE
+                GRID1(I,J) = GRID2(I,J)
+              ENDIF
             ENDDO
           ENDDO
        ELSE
