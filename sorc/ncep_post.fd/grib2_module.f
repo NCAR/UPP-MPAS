@@ -870,6 +870,9 @@
        else
          if(ifmin > 0.)then  ! change time range unit to minute
             pset%time_range_unit="minute"
+            ! stat_time_unit was copied from pset above, before this switch; without this
+            ! the first sub-hourly statistical field encoded by each rank kept "hour"
+            stat_time_unit = "minute"
             ifhrorig = ifhr
             ifhr = ifhr*60 + ifmin
             ! Start and length of the statistical range must both be in minutes.
